@@ -1,0 +1,25 @@
+# =============================================================================
+# NOTE: ILLUSTRATIVE LOG - not produced by a UVM simulator.
+#   Pass/fail, error counts, times and the first error details come from real runs of the RTL
+#   under an equivalent plain-SV harness (sim/bridge_harness.sv, Icarus Verilog). The UVM message
+#   layout is hand-written and times are approximate. Seeds are harness seeds.
+#   Re-create real logs with: sh sim/regress.sh
+# =============================================================================
+
+UVM_INFO @ 0: reporter [RNTST] Running test bridge_decode_err_test...
+UVM_INFO @ 0: reporter [UVMTOP] topology: env.axi (wr_drv, rd_drv, mon), env.apb0..3 (slave, mon), env.sb, env.cov
+UVM_ERROR @ 1665ns: uvm_test_top.env.sb [SB_BRESP] BRESP exp=0 act=3 (write addr=40003ffc len=0 burst=1)
+UVM_ERROR @ 1705ns: uvm_test_top.env.sb [SB_RRESP] RRESP beat 0 exp=0 act=3 (read addr=40003ffc)
+UVM_ERROR @ 1765ns: uvm_test_top.env.sb [SB_APB_ADDR] APB_ADDR write exp=40003ffc act=40003ff0
+UVM_ERROR @ 1765ns: uvm_test_top.env.sb [SB_APB_WDATA] APB_WDATA addr=40003ff0 exp=c4eb2089 act=bf269c7e
+UVM_ERROR @ 1815ns: uvm_test_top.env.sb [SB_APB_ADDR] APB_ADDR write exp=40003ff0 act=40003ff4
+UVM_ERROR @ 1815ns: uvm_test_top.env.sb [SB_APB_WDATA] APB_WDATA addr=40003ff4 exp=bf269c7e act=a2dc1845
+... 9 further errors not shown in this excerpt
+UVM_INFO @ end: uvm_test_top.env.sb [SB_SUMMARY] transactions=26 errors=15
+
+--- UVM Report Summary ---
+** Report counts by severity
+UVM_WARNING : 0
+UVM_ERROR :   15
+UVM_FATAL :   0
+STATUS: FAIL

@@ -1,0 +1,25 @@
+# =============================================================================
+# NOTE: ILLUSTRATIVE LOG - not produced by a UVM simulator.
+#   Pass/fail, error counts, times and the first error details come from real runs of the RTL
+#   under an equivalent plain-SV harness (sim/bridge_harness.sv, Icarus Verilog). The UVM message
+#   layout is hand-written and times are approximate. Seeds are harness seeds.
+#   Re-create real logs with: sh sim/regress.sh
+# =============================================================================
+
+UVM_INFO @ 0: reporter [RNTST] Running test bridge_wrap_test...
+UVM_INFO @ 0: reporter [UVMTOP] topology: env.axi (wr_drv, rd_drv, mon), env.apb0..3 (slave, mon), env.sb, env.cov
+UVM_ERROR @ 195ns: uvm_test_top.env.sb [SB_APB_ADDR] APB_ADDR write exp=4000061c act=40000618
+UVM_ERROR @ 315ns: uvm_test_top.env.sb [SB_RDATA] RDATA beat 0 addr=40000618 exp=ae130c5c act=672307ce
+UVM_ERROR @ 375ns: uvm_test_top.env.sb [SB_APB_ADDR] APB_ADDR read exp=4000061c act=40000618
+UVM_ERROR @ 495ns: uvm_test_top.env.sb [SB_RDATA] RDATA beat 0 addr=40000618 exp=ae130c5c act=672307ce
+UVM_ERROR @ 565ns: uvm_test_top.env.sb [SB_RDATA] RDATA beat 1 addr=4000061c exp=672307ce act=d2d2d2dd
+UVM_ERROR @ 685ns: uvm_test_top.env.sb [SB_APB_ADDR] APB_ADDR write exp=40003bd0 act=40003bd4
+... 927 further errors not shown in this excerpt
+UVM_INFO @ end: uvm_test_top.env.sb [SB_SUMMARY] transactions=120 errors=933
+
+--- UVM Report Summary ---
+** Report counts by severity
+UVM_WARNING : 0
+UVM_ERROR :   933
+UVM_FATAL :   0
+STATUS: FAIL

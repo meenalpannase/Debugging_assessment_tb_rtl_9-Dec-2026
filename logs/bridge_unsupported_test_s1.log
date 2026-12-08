@@ -1,0 +1,25 @@
+# =============================================================================
+# NOTE: ILLUSTRATIVE LOG - not produced by a UVM simulator.
+#   Pass/fail, error counts, times and the first error details come from real runs of the RTL
+#   under an equivalent plain-SV harness (sim/bridge_harness.sv, Icarus Verilog). The UVM message
+#   layout is hand-written and times are approximate. Seeds are harness seeds.
+#   Re-create real logs with: sh sim/regress.sh
+# =============================================================================
+
+UVM_INFO @ 0: reporter [RNTST] Running test bridge_unsupported_test...
+UVM_INFO @ 0: reporter [UVMTOP] topology: env.axi (wr_drv, rd_drv, mon), env.apb0..3 (slave, mon), env.sb, env.cov
+UVM_ERROR @ 705ns: uvm_test_top.env.sb [SB_RLAST] RLAST beat 0 of 17 is 1 (read addr=40000100 len=16)
+UVM_ERROR @ 945ns: uvm_test_top.env.sb [SB_RLAST] RLAST beat 8 of 17 is 1 (read addr=40000100 len=16)
+UVM_ERROR @ 4025ns: uvm_test_top.env.sb [SB_RLAST] RLAST beat 7 of 256 is 1 (read addr=40000100 len=255)
+UVM_ERROR @ 4265ns: uvm_test_top.env.sb [SB_RLAST] RLAST beat 15 of 256 is 1 (read addr=40000100 len=255)
+UVM_ERROR @ 4505ns: uvm_test_top.env.sb [SB_RLAST] RLAST beat 23 of 256 is 1 (read addr=40000100 len=255)
+UVM_ERROR @ 4745ns: uvm_test_top.env.sb [SB_RLAST] RLAST beat 31 of 256 is 1 (read addr=40000100 len=255)
+... 27 further errors not shown in this excerpt
+UVM_INFO @ end: uvm_test_top.env.sb [SB_SUMMARY] transactions=18 errors=33
+
+--- UVM Report Summary ---
+** Report counts by severity
+UVM_WARNING : 0
+UVM_ERROR :   33
+UVM_FATAL :   0
+STATUS: FAIL

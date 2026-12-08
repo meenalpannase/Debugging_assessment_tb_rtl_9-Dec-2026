@@ -1,0 +1,72 @@
+# =============================================================================
+# NOTE: ILLUSTRATIVE LOG - not produced by a UVM simulator.
+#   Pass/fail, error counts, times and the first error details come from real runs of the RTL
+#   under an equivalent plain-SV harness (sim/bridge_harness.sv, Icarus Verilog). The UVM message
+#   layout is hand-written and times are approximate. Seeds are harness seeds.
+#   Re-create real logs with: sh sim/regress.sh
+# =============================================================================
+
+REGRESSION   design: rtl/axi2apb_bridge.sv   tests: 14   seeds: 1 2 3   runs: 42
+PASS criteria: UVM_ERROR == 0, UVM_FATAL == 0 and no assertion failures
+
+TEST                       SEED STATUS ERRORS    FIRST_ERROR_ID   FIRST_ERROR
+bridge_smoke_test          1    PASS   0         -                
+bridge_smoke_test          2    PASS   0         -                
+bridge_smoke_test          3    PASS   0         -                
+bridge_incr_test           1    PASS   0         -                
+bridge_incr_test           2    PASS   0         -                
+bridge_incr_test           3    PASS   0         -                
+bridge_fixed_test          1    PASS   0         -                
+bridge_fixed_test          2    PASS   0         -                
+bridge_fixed_test          3    PASS   0         -                
+bridge_wrap_test           1    FAIL   933       SB_APB_ADDR      APB_ADDR write exp=4000061c act=40000618
+bridge_wrap_test           2    FAIL   1105      SB_APB_ADDR      APB_ADDR write exp=40000354 act=40000350
+bridge_wrap_test           3    FAIL   1046      SB_APB_ADDR      APB_ADDR write exp=4000008c act=40000088
+bridge_wstrb_test          1    FAIL   130       SB_APB_STRB      APB_STRB addr=40000618 exp=1110 act=0111
+bridge_wstrb_test          2    FAIL   156       SB_APB_STRB      APB_STRB addr=400006e4 exp=0100 act=0010
+bridge_wstrb_test          3    FAIL   112       SB_APB_STRB      APB_STRB addr=40000368 exp=0010 act=0100
+bridge_slave_err_test      1    FAIL   1         SB_BRESP         BRESP exp=2 act=0 (write addr=40001038 len=7 burst=1)
+bridge_slave_err_test      2    FAIL   2         SB_BRESP         BRESP exp=2 act=0 (write addr=40001038 len=7 burst=1)
+bridge_slave_err_test      3    FAIL   3         SB_BRESP         BRESP exp=2 act=0 (write addr=40001038 len=7 burst=1)
+bridge_decode_err_test     1    FAIL   15        SB_BRESP         BRESP exp=0 act=3 (write addr=40003ffc len=0 burst=1)
+bridge_decode_err_test     2    FAIL   15        SB_BRESP         BRESP exp=0 act=3 (write addr=40003ffc len=0 burst=1)
+bridge_decode_err_test     3    FAIL   15        SB_BRESP         BRESP exp=0 act=3 (write addr=40003ffc len=0 burst=1)
+bridge_unsupported_test    1    FAIL   33        SB_RLAST         RLAST beat 0 of 17 is 1 (read addr=40000100 len=16)
+bridge_unsupported_test    2    FAIL   33        SB_RLAST         RLAST beat 0 of 17 is 1 (read addr=40000100 len=16)
+bridge_unsupported_test    3    FAIL   33        SB_RLAST         RLAST beat 0 of 17 is 1 (read addr=40000100 len=16)
+bridge_long_burst_test     1    FAIL   40        SB_RLAST         RLAST beat 0 of 9 is 1 (read addr=40000dd8 len=8)
+bridge_long_burst_test     2    FAIL   40        SB_RLAST         RLAST beat 1 of 10 is 1 (read addr=40000730 len=9)
+bridge_long_burst_test     3    FAIL   40        SB_RLAST         RLAST beat 2 of 11 is 1 (read addr=40000c28 len=10)
+bridge_apb_wait_test       1    FAIL   255       SB_RDATA         RDATA beat 0 addr=40002d00 exp=f9d762f3 act=deadbeef
+bridge_apb_wait_test       2    FAIL   280       SB_RDATA         RDATA beat 0 addr=400006e0 exp=18ccdf31 act=deadbeef
+bridge_apb_wait_test       3    FAIL   259       SB_RDATA         RDATA beat 0 addr=40000368 exp=8386b007 act=deadbeef
+bridge_concurrent_test     1    PASS   0         -                
+bridge_concurrent_test     2    PASS   0         -                
+bridge_concurrent_test     3    PASS   0         -                
+bridge_backpressure_test   1    PASS   0         -                
+bridge_backpressure_test   2    PASS   0         -                
+bridge_backpressure_test   3    PASS   0         -                
+bridge_id_test             1    PASS   0         -                
+bridge_id_test             2    PASS   0         -                
+bridge_id_test             3    PASS   0         -                
+bridge_random_test         1    FAIL   2460      SB_APB_STRB      APB_STRB addr=4000251c exp=1110 act=0111
+bridge_random_test         2    FAIL   2443      SB_APB_STRB      APB_STRB addr=40000be8 exp=1100 act=0011
+bridge_random_test         3    FAIL   2582      SB_APB_STRB      APB_STRB addr=40002098 exp=0111 act=1110
+
+TOTAL: 42 runs, 18 PASS, 24 FAIL
+
+FAILING ON ALL SEEDS (8): bridge_wrap_test, bridge_wstrb_test, bridge_slave_err_test, bridge_decode_err_test, bridge_unsupported_test, bridge_long_burst_test, bridge_apb_wait_test, bridge_random_test
+PASSING ON ALL SEEDS (6): bridge_smoke_test, bridge_incr_test, bridge_fixed_test, bridge_concurrent_test, bridge_backpressure_test, bridge_id_test
+
+FIRST-ERROR SIGNATURES (seed 1), grouped:
+  SB_APB_STRB        2 test(s)
+  SB_BRESP           2 test(s)
+  SB_RLAST           2 test(s)
+  SB_APB_ADDR        1 test(s)
+  SB_RDATA           1 test(s)
+
+NOTE: the root causes are intentionally not listed here. Several failing tests can share a
+      root cause and one test can be hit by more than one bug. See bugs/ only after debugging.
+
+REFERENCE DESIGN RE-RUN   design: rtl/axi2apb_bridge_fixed.sv
+TOTAL: 42 runs, 42 PASS, 0 FAIL
