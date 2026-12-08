@@ -1,0 +1,15 @@
+# test_name                     seeds
+bridge_smoke_test               1 2 3
+bridge_incr_test                1 2 3
+bridge_fixed_test               1 2 3
+bridge_wrap_test                1 2 3
+bridge_wstrb_test               1 2 3
+bridge_slave_err_test           1 2 3
+bridge_decode_err_test          1 2 3
+bridge_unsupported_test         1 2 3
+bridge_long_burst_test          1 2 3
+bridge_apb_wait_test            1 2 3
+bridge_concurrent_test          1 2 3
+bridge_backpressure_test        1 2 3
+bridge_id_test                  1 2 3
+bridge_random_test              1 2 3
